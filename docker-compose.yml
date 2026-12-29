@@ -2,18 +2,32 @@ services:
   app:
     image: myapp:latest
     build:
-      context: .
+      context: ./server
       dockerfile: Dockerfile
     ports:
-      - "8080:80"
+      - "8085:80"
     environment:
       - NODE_ENV=production
-    volumes:
-      - ./app:/usr/src/app
+      - PORT=80
     networks:
       - mynetwork
     depends_on:
       - db
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    networks:
+      - mynetwork
+    depends_on:
+      - app
+
   db:
     image: postgres:latest
     environment:
@@ -24,4 +38,9 @@ services:
       - db_data:/var/lib/postgresql/data
     networks:
       - mynetwork
-      
+
+networks:
+  mynetwork:
+
+volumes:
+  db_data:
