@@ -29,13 +29,13 @@ services:
       - app
 
   db:
-    image: postgres:latest
+    image: postgres:18
     environment:
       POSTGRES_USER: user
       POSTGRES_PASSWORD: password
       POSTGRES_DB: mydb
     volumes:
-      - db_data:/var/lib/postgresql/data
+      - db_data:/var/lib/postgresql
     networks:
       - mynetwork
 
